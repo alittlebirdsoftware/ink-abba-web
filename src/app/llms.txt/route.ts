@@ -1,6 +1,6 @@
 import { REQUEST_TYPES, requests } from "@/content/requests";
 import { services } from "@/content/services";
-import { facts, replyPromise, site } from "@/lib/site";
+import { facts, replyPromise, serviceAreaText, site } from "@/lib/site";
 
 /**
  * /llms.txt: a plain-text summary of the business for AI assistants
@@ -30,7 +30,7 @@ function buildLlmsTxt(): string {
     `- Phone: ${site.phone.display}`,
     `- Hours: ${site.hours.display}`,
     `- Based in: ${site.base.city}, ${site.base.region}`,
-    ...(facts.serviceAreas.length > 0 ? [`- Service area: ${facts.serviceAreas.join(", ")}`] : []),
+    ...(facts.serviceAreas.length > 0 ? [`- On-site repair: ${serviceAreaText}, ${site.base.region}. Supplies ship anywhere.`] : []),
     ...(replyPromise ? [`- ${replyPromise}`] : []),
     `- Brands supplied: ${site.supplyBrands.join(", ")}`,
     "",

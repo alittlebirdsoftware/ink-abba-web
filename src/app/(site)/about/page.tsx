@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink, PageHeader, container } from "@/components/ui";
-import { facts, site } from "@/lib/site";
+import { facts, serviceAreaText, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -42,7 +42,7 @@ export default function AboutPage() {
           <section>
             <h2 className="text-xl font-bold">Where we work</h2>
             <p className="mt-2 leading-relaxed text-muted">
-              On-site repair in {facts.serviceAreas.join(", ")}. Supplies ship to businesses anywhere.
+              On-site repair in {serviceAreaText}. Supplies ship to businesses anywhere.
             </p>
           </section>
         ) : null}

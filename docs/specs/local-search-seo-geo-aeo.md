@@ -142,7 +142,7 @@ Each answer is a value in `facts` (`src/lib/site.ts`). Filling it in turns on co
 
 | Fact | Unlocks | Ask Brian |
 |---|---|---|
-| `serviceAreas` | `areaServed` on all pages, the "Which areas do you service?" answer, the Google listing's service areas | Which cities or ZIP codes do you actually serve, up to 20? |
+| `serviceAreas` | `areaServed` on all pages, the "Which areas do you service?" answer, the Google listing's service areas | **Set 2026-11-21:** San Bernardino, Riverside and Orange counties (counties rather than cities; marked up as `AdministrativeArea`) |
 | `diagnosticFee` | the "Will I know the cost…" answer | Is there a diagnostic or trip fee? Is it credited toward the repair? |
 | `repairWarranty` | the "Do you guarantee your repairs?" FAQ | What warranty comes with a repair? |
 | `recyclingTerms` | the "Do you pay for used or unused toner?" FAQ | What do you accept, and is there a fee or a credit? |
@@ -157,7 +157,7 @@ The new `deliveryTime` fact follows the existing pattern: `string | null`, not r
 ## 6. Phase 4: Google Business Profile (Brian does these; no code)
 
 1. **Hide the street address.** Edit profile → Business location → turn off "Show business address to customers". This is required for a business without a storefront; otherwise the listing risks suspension.
-2. **Add service areas:** the same list as `facts.serviceAreas`, all within about 2 hours' drive.
+2. **Add service areas:** the same list as `facts.serviceAreas`: San Bernardino County, Riverside County and Orange County. Google's guidance is to stay within about 2 hours' drive; the far east of Riverside County (Blythe, Palm Springs) is beyond that, so add individual cities instead if that becomes a problem.
 3. **Main category:** the service that matters most, for example "Printer repair service" or "Toner cartridge supplier". Add the others as secondary categories.
 4. **Services section:** toner, repair, labels and ribbons, recycling, equipment. Use the same names as the site's service pages.
 5. **Hours:** Monday to Friday, 8:30 am to 3:30 pm, with the weekend closed. Make sure the weekend isn't set to open 24 hours.

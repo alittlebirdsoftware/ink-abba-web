@@ -3,7 +3,7 @@ import { PhoneLink } from "@/components/PhoneLink";
 import { RequestForm } from "@/components/RequestForm";
 import { PageHeader, container } from "@/components/ui";
 import { requests } from "@/content/requests";
-import { facts, site } from "@/lib/site";
+import { facts, serviceAreaText, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -36,7 +36,7 @@ export default function ContactPage() {
               Based in {site.base.city}, {site.base.regionName}.
             </p>
             {facts.serviceAreas.length > 0 ? (
-              <p className="text-sm text-muted">On-site repair in {facts.serviceAreas.join(", ")}.</p>
+              <p className="text-sm text-muted">On-site repair in {serviceAreaText}.</p>
             ) : null}
             {facts.walkIn ? null : (
               <p className="mt-1 text-sm text-muted">

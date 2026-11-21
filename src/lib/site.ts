@@ -33,7 +33,10 @@ export type Review = { quote: string; name: string; company?: string; /** Stars 
 export const facts: {
   /** How fast requests are answered while open. Shown on every form and confirmation. */
   replyTime: string | null;
-  /** Cities where on-site repair is actually offered, e.g. ["Chino Hills", "Chino"]. */
+  /**
+   * Where on-site repair is offered: cities, or whole counties named "… County".
+   * Supplies ship anywhere, so this limits repair only. Shown through `serviceAreaText`.
+   */
   serviceAreas: string[];
   /** e.g. "$89 diagnostic fee, credited toward the repair". */
   diagnosticFee: string | null;
@@ -62,7 +65,8 @@ export const facts: {
   googleWriteReviewUrl: string | null;
 } = {
   replyTime: "within 2 minutes",
-  serviceAreas: [],
+  // Set 2026-11-21: the home county plus the two next door.
+  serviceAreas: ["San Bernardino County", "Riverside County", "Orange County"],
   diagnosticFee: null,
   repairWarranty: null,
   supplyWarranty: "Every cartridge we sell is covered by a 100% lifetime warranty.",
@@ -145,3 +149,15 @@ export function replyExpectation(now: Date = new Date()): string {
     ? `We reply ${facts.replyTime}.`
     : `We're closed right now. We'll reply as soon as we open (${site.hours.display}).`;
 }
+
+/**
+ * The service area as a phrase for page text: "San Bernardino, Riverside and
+ * Orange counties", or "Chino and Chino Hills" for cities. Empty when unset.
+ */
+export const serviceAreaText = (() => {
+  const areas = facts.serviceAreas;
+  const counties = areas.length > 1 && areas.every((name) => name.endsWith(" County"));
+  const names = counties ? areas.map((name) => name.replace(/ County$/, "")) : areas;
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names.join("");
+  return counties ? `${list} counties` : list;
+})();

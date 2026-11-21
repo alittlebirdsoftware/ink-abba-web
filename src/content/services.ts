@@ -1,4 +1,4 @@
-import { facts, site } from "@/lib/site";
+import { facts, serviceAreaText, site } from "@/lib/site";
 import type { RequestType } from "./requests";
 
 export type Service = {
@@ -26,7 +26,7 @@ const listed = (items: readonly string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : items.join("");
 const areas =
   facts.serviceAreas.length > 0
-    ? `We currently offer repair service in ${facts.serviceAreas.join(", ")}.`
+    ? `We offer on-site repair in ${serviceAreaText}. We're based in ${site.base.city}.`
     : `We're based in ${site.base.city}. Send the ZIP code where the equipment is and we'll tell you whether we can service it.`;
 
 export const services: Service[] = [

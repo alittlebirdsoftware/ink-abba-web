@@ -15,10 +15,17 @@ export const businessId = `${site.url}/#business`;
 
 const absolute = (path: string) => (path === "/" ? site.url : `${site.url}${path}`);
 
-/** Cities served, or nothing until the owner confirms them. */
+/** Counties or cities served, or nothing until the owner confirms them. */
 function areaServed(): Json {
+  const state = { "@type": "State", name: site.base.regionName };
   return facts.serviceAreas.length > 0
-    ? { areaServed: facts.serviceAreas.map((name) => ({ "@type": "City", name })) }
+    ? {
+        areaServed: facts.serviceAreas.map((name) => ({
+          "@type": name.endsWith(" County") ? "AdministrativeArea" : "City",
+          name,
+          containedInPlace: state,
+        })),
+      }
     : {};
 }
 
