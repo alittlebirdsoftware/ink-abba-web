@@ -65,8 +65,20 @@ export const facts: {
   googleWriteReviewUrl: string | null;
 } = {
   replyTime: "within 2 minutes",
-  // Set 2026-11-21: the home county plus the two next door.
-  serviceAreas: ["San Bernardino County", "Riverside County", "Orange County"],
+  // Set 2026-11-24: the ten target cities (ranked list in docs/specs/local-search-seo-geo-aeo.md §5),
+  // shown alphabetically. Replaces the three counties set on 2026-11-21.
+  serviceAreas: [
+    "Brea",
+    "Chino",
+    "City of Industry",
+    "Corona",
+    "Fontana",
+    "Jurupa Valley",
+    "Ontario",
+    "Pomona",
+    "Rancho Cucamonga",
+    "Upland",
+  ],
   diagnosticFee: null,
   repairWarranty: null,
   supplyWarranty: "Every cartridge we sell is covered by a 100% lifetime warranty.",

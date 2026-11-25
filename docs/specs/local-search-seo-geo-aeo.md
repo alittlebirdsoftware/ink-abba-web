@@ -142,7 +142,7 @@ Each answer is a value in `facts` (`src/lib/site.ts`). Filling it in turns on co
 
 | Fact | Unlocks | Ask Brian |
 |---|---|---|
-| `serviceAreas` | `areaServed` on all pages, the "Which areas do you service?" answer, the Google listing's service areas | **Set 2026-11-21:** San Bernardino, Riverside and Orange counties (counties rather than cities; marked up as `AdministrativeArea`) |
+| `serviceAreas` | `areaServed` on all pages, the "Which areas do you service?" answer, the Google listing's service areas | **Set 2026-11-24:** ten cities, marked up as `City` (replaces the three counties set on 2026-11-21). See the target list below |
 | `diagnosticFee` | the "Will I know the cost…" answer | Is there a diagnostic or trip fee? Is it credited toward the repair? |
 | `repairWarranty` | the "Do you guarantee your repairs?" FAQ | What warranty comes with a repair? |
 | `recyclingTerms` | the "Do you pay for used or unused toner?" FAQ | What do you accept, and is there a fee or a credit? |
@@ -152,12 +152,29 @@ Each answer is a value in `facts` (`src/lib/site.ts`). Filling it in turns on co
 | `googleWriteReviewUrl` | the "Leave us a review" button | His Google Business Profile "Ask for reviews" link |
 | new: `deliveryTime` | a "How fast can you deliver toner?" FAQ on ink-toner | Typical delivery time for in-stock toner |
 
+### Target cities (set 2026-11-24)
+
+The site lists these alphabetically. The rank and prospects are for marketing and are not published.
+
+| Rank | City | Best prospects to target | Strongest InkAbba offer |
+|---|---|---|---|
+| 1 | Ontario | Distributors, manufacturers, warehouses, dealerships | Toner, printer repair, thermal labels and ribbons |
+| 2 | Chino | Manufacturers, wholesalers, food businesses | Recurring toner and label orders |
+| 3 | City of Industry | Importers, wholesalers, manufacturers, distribution companies | Business supply accounts and shipping labels |
+| 4 | Rancho Cucamonga | Business parks, offices, distributors, dealerships | Toner accounts and printer service |
+| 5 | Pomona | Manufacturers, independent businesses, medical offices | Toner, repair and recycling |
+| 6 | Corona | Manufacturers, contractors, healthcare businesses | Toner, equipment support and labels |
+| 7 | Fontana | Logistics companies, trucking businesses, manufacturers | Thermal labels, ribbons and office toner |
+| 8 | Jurupa Valley | Industrial businesses, distributors, warehouses | Labels, ribbons and printer support |
+| 9 | Brea | Corporate offices, professional firms, manufacturers | Recurring toner accounts and copier support |
+| 10 | Upland | Medical, dental, accounting, legal and other offices | Toner supply and printer repair |
+
 The new `deliveryTime` fact follows the existing pattern: `string | null`, not rendered while it's null.
 
 ## 6. Phase 4: Google Business Profile (Brian does these; no code)
 
 1. **Hide the street address.** Edit profile → Business location → turn off "Show business address to customers". This is required for a business without a storefront; otherwise the listing risks suspension.
-2. **Add service areas:** the same list as `facts.serviceAreas`: San Bernardino County, Riverside County and Orange County. Google's guidance is to stay within about 2 hours' drive; the far east of Riverside County (Blythe, Palm Springs) is beyond that, so add individual cities instead if that becomes a problem.
+2. **Add service areas:** the same list as `facts.serviceAreas`: Ontario, Chino, City of Industry, Rancho Cucamonga, Pomona, Corona, Fontana, Jurupa Valley, Brea and Upland. Google allows up to 20, so Chino Hills can be added too.
 3. **Main category:** the service that matters most, for example "Printer repair service" or "Toner cartridge supplier". Add the others as secondary categories.
 4. **Services section:** toner, repair, labels and ribbons, recycling, equipment. Use the same names as the site's service pages.
 5. **Hours:** Monday to Friday, 8:30 am to 3:30 pm, with the weekend closed. Make sure the weekend isn't set to open 24 hours.
