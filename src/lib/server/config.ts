@@ -14,6 +14,11 @@ export const config = {
   sesFrom: process.env.SES_FROM || null,
   /** Where new-lead emails go. */
   notifyTo: process.env.LEADS_NOTIFY_TO || null,
+  /** Addresses blind-copied on everything sent to the owner's inbox (comma-separated). For watching the mail while it is new. */
+  notifyBcc: (process.env.LEADS_NOTIFY_BCC ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean),
   /** Mobile number, in +1XXXXXXXXXX form, that gets a text for each new lead. Unset: no text. */
   notifySms: process.env.LEADS_NOTIFY_SMS || null,
   /** "true" also emails the customer a short acknowledgment. */
