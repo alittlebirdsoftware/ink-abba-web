@@ -17,7 +17,7 @@ type Email = {
   text: string;
   html?: string;
   replyTo?: string;
-  bcc?: string;
+  bcc?: string[];
   attachment?: { filename: string; contentType: string; bytes: Uint8Array } | null;
 };
 
@@ -30,7 +30,7 @@ async function sendEmail(email: Email): Promise<void> {
   await ses().send(
     new SendEmailCommand({
       FromEmailAddress: config.sesFrom,
-      Destination: { ToAddresses: [email.to], BccAddresses: email.bcc ? [email.bcc] : undefined },
+      Destination: { ToAddresses: [email.to], BccAddresses: email.bcc?.length ? email.bcc : undefined },
       ReplyToAddresses: email.replyTo ? [email.replyTo] : undefined,
       Content: {
         Simple: {
@@ -107,6 +107,7 @@ export async function notifyOwner(lead: Lead, base: string): Promise<void> {
     subject: `${def.title}: ${lead.contact.name}${lead.contact.company ? ` (${lead.contact.company})` : ""}`,
     text: ownerBody(lead, attachmentNote, `${base}/admin/leads/${lead.id}`),
     replyTo: lead.contact.email,
+    bcc: config.notifyBcc,
     attachment,
   });
 }
@@ -244,7 +245,7 @@ ${quote.notes ? `<p style="margin:20px 0 0;white-space:pre-wrap;color:#4b5a70">$
 export async function sendQuoteEmail(quote: Quote, url: string): Promise<void> {
   await sendEmail({
     to: quote.customer.email,
-    bcc: config.notifyTo ?? undefined,
+    bcc: [...(config.notifyTo ? [config.notifyTo] : []), ...config.notifyBcc],
     replyTo: config.notifyTo ?? undefined,
     subject: `Your quote ${quoteLabel(quote.number)} from ${site.name}`,
     text: quoteText(quote, url),
@@ -264,6 +265,7 @@ export async function notifyQuoteAccepted(quote: Quote, base: string): Promise<v
           to,
           subject: `Approved: ${quoteLabel(quote.number)} · ${who} · ${total}`,
           replyTo: quote.customer.email,
+          bcc: config.notifyBcc,
           text: [
             summary,
             "",
